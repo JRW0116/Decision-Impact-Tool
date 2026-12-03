@@ -82,15 +82,15 @@
     const fragmentation=['sources','functions'].every(valid)?Number(values.sources)+Number(values.functions):null;
     const latency=complexity!==null&&fragmentation!==null?complexity+fragmentation:null;
     const margin=(id,value)=>document.getElementById(id).textContent=value===null?'Awaiting inputs':`${value.toFixed(1)} points`;
-    const cm=complexity===null?null:complexity>4?8.2:0;
+    const cm=complexity===null?null:complexity>6?8.2:0;
     const fm=fragmentation===null?null:fragmentation>4?6.4:0;
     const lm=latency===null?null:latency>8?5.4:0;
     margin('complexity-margin',cm); margin('fragmentation-margin',fm); margin('latency-margin',lm);
     margin('total-margin',cm===null||fm===null||lm===null?null:cm+fm+lm);
-    const allThree=complexity!==null&&fragmentation!==null&&latency!==null&&complexity>4&&fragmentation>4&&latency>8;
+    const allThree=complexity!==null&&fragmentation!==null&&latency!==null&&complexity>6&&fragmentation>4&&latency>8;
     const combined=allThree?1.97:1;
     document.getElementById('combined-multiplier').textContent=combined+'×';
-    show('complexity',complexity===null?null:complexity*(complexity>4?1.21:1)*repealed*combined);
+    show('complexity',complexity===null?null:complexity*(complexity>6?1.21:1)*repealed*combined);
     show('fragmentation',fragmentation===null?null:fragmentation*(fragmentation>4?1.24:1)*repealed*combined);
     show('latency',latency===null?null:latency*(latency>8?1.25:1)*repealed*combined);
   }
