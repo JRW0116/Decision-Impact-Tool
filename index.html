@@ -23,6 +23,7 @@
           <label class="wide">Initial issue discovery<input type="datetime-local" name="discovered"></label>
           <label>Data sources involved<input type="number" name="sources" min="0" step="1" inputmode="numeric"></label>
           <label>People involved in decision<input type="number" name="people" min="0" step="1" inputmode="numeric"></label>
+          <label>Functions involved in decision<input type="number" name="functions" min="0" step="1" inputmode="numeric"></label>
           <label>Review meetings before decision<input type="number" name="meetings" min="0" step="1" inputmode="numeric"></label>
           <label>Was the decision repealed?<select name="repealed"><option value="">Not specified</option><option>Yes</option><option>No</option></select></label>
           <label class="wide">Decision implemented<input type="datetime-local" name="implemented"></label>
@@ -41,7 +42,7 @@
     </aside>
     <section class="card scores" aria-labelledby="scores-title">
       <h2 id="scores-title">Decision scores</h2>
-      <p class="hint">Scores will be available when their calculation rules are defined.</p>
+      <p class="hint">Complexity uses data sources, people, and functions. Fragmentation uses data sources and functions. When the decision was repealed, both scores will be multiplied by 10. Base calculations are awaiting their rules.</p>
       <dl>
         <div><dt>Complexity score</dt><dd>Not yet available</dd></div>
         <div><dt>Fragmentation score</dt><dd>Not yet available</dd></div>
@@ -68,8 +69,8 @@
   document.querySelector('#download').addEventListener('click',()=>{
     const minutes=calculate();
     if(error.textContent||!form.reportValidity())return;
-    const row=['Issue discovery (local)','Data sources','People','Review meetings','Decision repealed','Decision implemented (local)','Elapsed minutes','Local time zone'];
-    const values=[form.elements.discovered.value,form.elements.sources.value,form.elements.people.value,form.elements.meetings.value,form.elements.repealed.value,form.elements.implemented.value,minutes??'',Intl.DateTimeFormat().resolvedOptions().timeZone];
+    const row=['Issue discovery (local)','Data sources','People','Functions involved','Review meetings','Decision repealed','Decision implemented (local)','Elapsed minutes','Local time zone'];
+    const values=[form.elements.discovered.value,form.elements.sources.value,form.elements.people.value,form.elements.functions.value,form.elements.meetings.value,form.elements.repealed.value,form.elements.implemented.value,minutes??'',Intl.DateTimeFormat().resolvedOptions().timeZone];
     const csv=[row,values].map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
     const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='decision-impact.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   });
