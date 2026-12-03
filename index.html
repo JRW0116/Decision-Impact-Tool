@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decision Impact | Quality In Practice</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,sans-serif;color:#142d3b;background:#f3f7f8;font-size:16px}*{box-sizing:border-box}body{margin:0}header{background:#12384a;color:white;padding:1.2rem max(1.25rem,calc((100% - 1100px)/2))}header a{color:white;text-decoration:none;font-weight:700;letter-spacing:.02em}main{max-width:1100px;margin:auto;padding:3rem 1.25rem 5rem}.eyebrow{color:#087b79;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;font-weight:800}h1{font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.08;margin:.5rem 0 1rem}p{line-height:1.6}.intro{max-width:680px;color:#506773}.layout{display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem;margin-top:2rem;align-items:start}.card{background:white;border:1px solid #dce7e9;border-radius:14px;padding:1.6rem;box-shadow:0 8px 30px #173b4b0b}h2{font-size:1.25rem;margin:0 0 .5rem}.hint{color:#607580;font-size:.9rem;margin:0 0 1.4rem}.fields{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}label{display:block;font-weight:650;font-size:.92rem}input,select{width:100%;margin-top:.5rem;padding:.75rem;border:1px solid #aebfc5;border-radius:7px;background:white;color:#142d3b;font:inherit;min-height:3rem}input:focus,select:focus,button:focus-visible{outline:3px solid #65c5bd;outline-offset:2px}.wide{grid-column:1/-1}.result{background:#e9f6f4;border:1px solid #c6e9e3;border-radius:10px;padding:1.25rem;margin:1.4rem 0}.result span{display:block;color:#426665;font-size:.9rem}.result strong{display:block;font-size:1.7rem;margin-top:.35rem}.error{color:#a42e28;min-height:1.5em}.actions{display:flex;gap:.75rem;flex-wrap:wrap}button{font:inherit;font-weight:700;padding:.75rem 1rem;border:0;border-radius:7px;cursor:pointer;background:#087b79;color:white}button.secondary{background:#e9eff1;color:#173d4b}.note{font-size:.9rem;color:#607580;margin-bottom:0}@media(max-width:700px){main{padding-top:2rem}.layout,.fields{grid-template-columns:1fr}.wide{grid-column:auto}}
+  </style>
+</head>
+<body>
+<header><a href="https://www.qualityinpractice.solutions/tools">Quality In Practice / Tools</a></header>
+<main>
+  <div class="eyebrow">Decision support</div>
+  <h1>Decision Impact</h1>
+  <p class="intro">Capture the effort surrounding a decision and see the elapsed time from discovery to implementation.</p>
+  <div class="layout">
+    <section class="card" aria-labelledby="details-title">
+      <h2 id="details-title">Decision details</h2>
+      <p class="hint">All fields are optional. Enter both dates to calculate elapsed time.</p>
+      <form id="decision-form">
+        <div class="fields">
+          <label class="wide">Initial issue discovery<input type="datetime-local" name="discovered"></label>
+          <label>Data sources involved<input type="number" name="sources" min="0" step="1" inputmode="numeric"></label>
+          <label>People involved in decision<input type="number" name="people" min="0" step="1" inputmode="numeric"></label>
+          <label>Review meetings before decision<input type="number" name="meetings" min="0" step="1" inputmode="numeric"></label>
+          <label>Was the decision repealed?<select name="repealed"><option value="">Not specified</option><option>Yes</option><option>No</option></select></label>
+          <label class="wide">Decision implemented<input type="datetime-local" name="implemented"></label>
+        </div>
+        <p class="error" id="error" role="alert"></p>
+        <div class="actions"><button type="button" id="download">Download record</button><button type="reset" class="secondary">Clear fields</button></div>
+      </form>
+      <p class="note">Your entries stay in this browser. Download a record if you want to keep them; they are not saved automatically.</p>
+    </section>
+    <aside class="card" aria-labelledby="impact-title">
+      <h2 id="impact-title">Time involved in decision</h2>
+      <p class="hint">Implementation date and time minus discovery date and time.</p>
+      <div class="result" aria-live="polite"><span>Elapsed time</span><strong id="result">Awaiting both dates</strong></div>
+      <p class="note">Elapsed time is calculated using your device’s local time zone. It represents calendar time, including nights and weekends.</p>
+    </aside>
+  </div>
+</main>
+<script>
+  const form=document.querySelector('#decision-form'), result=document.querySelector('#result'), error=document.querySelector('#error');
+  function calculate(){
+    const start=form.elements.discovered.value, end=form.elements.implemented.value;
+    error.textContent='';
+    if(!start||!end){result.textContent='Awaiting both dates';return null;}
+    const minutes=(new Date(end)-new Date(start))/60000;
+    if(!Number.isFinite(minutes)||minutes<0){result.textContent='Unable to calculate';error.textContent='Implementation must be at or after discovery.';return null;}
+    const days=Math.floor(minutes/1440), hours=Math.floor(minutes%1440/60), mins=minutes%60;
+    result.textContent=[days?`${days} ${days===1?'day':'days'}`:'',hours?`${hours} ${hours===1?'hour':'hours'}`:'',mins?`${mins} ${mins===1?'minute':'minutes'}`:''].filter(Boolean).join(' ')||'0 minutes';
+    return minutes;
+  }
+  form.addEventListener('input',calculate);
+  form.addEventListener('reset',()=>setTimeout(calculate,0));
+  document.querySelector('#download').addEventListener('click',()=>{
+    const minutes=calculate();
+    if(error.textContent||!form.reportValidity())return;
+    const row=['Issue discovery (local)','Data sources','People','Review meetings','Decision repealed','Decision implemented (local)','Elapsed minutes','Local time zone'];
+    const values=[form.elements.discovered.value,form.elements.sources.value,form.elements.people.value,form.elements.meetings.value,form.elements.repealed.value,form.elements.implemented.value,minutes??'',Intl.DateTimeFormat().resolvedOptions().timeZone];
+    const csv=[row,values].map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
+    const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='decision-impact.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+</script>
+</body>
+</html>
