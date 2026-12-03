@@ -55,7 +55,7 @@
         <div><dt>Decision latency margin contribution</dt><dd id="latency-margin">Awaiting inputs</dd></div>
         <div><dt>Total margin impact</dt><dd id="total-margin">Awaiting inputs</dd></div>
       </dl>
-      <p class="note">The 1.34× complexity and fragmentation multiplier is a reference value. Margin contributions are added when their thresholds are exceeded. Latency uses the unadjusted complexity and fragmentation totals. When all three exceed their thresholds, an additional 1.97× applies to each score.</p>
+      <p class="note">The 1.34× complexity and fragmentation multiplier is a reference value. Margin contributions are added when their thresholds are exceeded. Latency uses the unadjusted complexity and fragmentation totals. When all three exceed their thresholds, an additional 10× applies to each score.</p>
     </section>
     </div>
   </div>
@@ -88,7 +88,7 @@
     margin('complexity-margin',cm); margin('fragmentation-margin',fm); margin('latency-margin',lm);
     margin('total-margin',cm===null||fm===null||lm===null?null:cm+fm+lm);
     const allThree=complexity!==null&&fragmentation!==null&&latency!==null&&complexity>=6&&fragmentation>4&&latency>8;
-    const combined=allThree?1.97:1;
+    const combined=allThree?10:1;
     document.getElementById('combined-multiplier').textContent=combined+'×';
     show('complexity',complexity===null?null:complexity*(complexity>=6?1.21:1)*repealed*combined);
     show('fragmentation',fragmentation===null?null:fragmentation*(fragmentation>4?1.24:1)*repealed*combined);
