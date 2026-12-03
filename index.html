@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Decision Impact | Quality In Practice</title>
   <style>
-    :root{font-family:system-ui,-apple-system,sans-serif;color:#142d3b;background:#f3f7f8;font-size:16px}*{box-sizing:border-box}body{margin:0}header{background:#12384a;color:white;padding:1.2rem max(1.25rem,calc((100% - 1100px)/2))}header a{color:white;text-decoration:none;font-weight:700;letter-spacing:.02em}main{max-width:1100px;margin:auto;padding:3rem 1.25rem 5rem}.eyebrow{color:#087b79;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;font-weight:800}h1{font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.08;margin:.5rem 0 1rem}p{line-height:1.6}.intro{max-width:680px;color:#506773}.layout{display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem;margin-top:2rem;align-items:start}.card{background:white;border:1px solid #dce7e9;border-radius:14px;padding:1.6rem;box-shadow:0 8px 30px #173b4b0b}h2{font-size:1.25rem;margin:0 0 .5rem}.hint{color:#607580;font-size:.9rem;margin:0 0 1.4rem}.fields{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}label{display:block;font-weight:650;font-size:.92rem}input,select{width:100%;margin-top:.5rem;padding:.75rem;border:1px solid #aebfc5;border-radius:7px;background:white;color:#142d3b;font:inherit;min-height:3rem}input:focus,select:focus,button:focus-visible{outline:3px solid #65c5bd;outline-offset:2px}.wide{grid-column:1/-1}.result{background:#e9f6f4;border:1px solid #c6e9e3;border-radius:10px;padding:1.25rem;margin:1.4rem 0}.result span{display:block;color:#426665;font-size:.9rem}.result strong{display:block;font-size:1.7rem;margin-top:.35rem}.error{color:#a42e28;min-height:1.5em}.actions{display:flex;gap:.75rem;flex-wrap:wrap}button{font:inherit;font-weight:700;padding:.75rem 1rem;border:0;border-radius:7px;cursor:pointer;background:#087b79;color:white}button.secondary{background:#e9eff1;color:#173d4b}.note{font-size:.9rem;color:#607580;margin-bottom:0}@media(max-width:700px){main{padding-top:2rem}.layout,.fields{grid-template-columns:1fr}.wide{grid-column:auto}}
+    :root{font-family:system-ui,-apple-system,sans-serif;color:#142d3b;background:#f3f7f8;font-size:16px}*{box-sizing:border-box}body{margin:0}header{background:#12384a;color:white;padding:1.2rem max(1.25rem,calc((100% - 1100px)/2))}header a{color:white;text-decoration:none;font-weight:700;letter-spacing:.02em}main{max-width:1100px;margin:auto;padding:3rem 1.25rem 5rem}.eyebrow{color:#087b79;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;font-weight:800}h1{font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.08;margin:.5rem 0 1rem}p{line-height:1.6}.intro{max-width:680px;color:#506773}.layout{display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem;margin-top:2rem;align-items:start}.card{background:white;border:1px solid #dce7e9;border-radius:14px;padding:1.6rem;box-shadow:0 8px 30px #173b4b0b}h2{font-size:1.25rem;margin:0 0 .5rem}.hint{color:#607580;font-size:.9rem;margin:0 0 1.4rem}.fields{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}label{display:block;font-weight:650;font-size:.92rem}input,select{width:100%;margin-top:.5rem;padding:.75rem;border:1px solid #aebfc5;border-radius:7px;background:white;color:#142d3b;font:inherit;min-height:3rem}input:focus,select:focus,button:focus-visible{outline:3px solid #65c5bd;outline-offset:2px}.wide{grid-column:1/-1}.result{background:#e9f6f4;border:1px solid #c6e9e3;border-radius:10px;padding:1.25rem;margin:1.4rem 0}.result span{display:block;color:#426665;font-size:.9rem}.result strong{display:block;font-size:1.7rem;margin-top:.35rem}.scores{margin-top:1.5rem}.scores dl{margin:0}.scores dl div{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;border-top:1px solid #dce7e9}.scores dt{font-weight:650}.scores dd{margin:0;color:#607580;text-align:right}.error{color:#a42e28;min-height:1.5em}.actions{display:flex;gap:.75rem;flex-wrap:wrap}button{font:inherit;font-weight:700;padding:.75rem 1rem;border:0;border-radius:7px;cursor:pointer;background:#087b79;color:white}button.secondary{background:#e9eff1;color:#173d4b}.note{font-size:.9rem;color:#607580;margin-bottom:0}@media(max-width:700px){main{padding-top:2rem}.layout,.fields{grid-template-columns:1fr}.wide{grid-column:auto}}
   </style>
 </head>
 <body>
@@ -32,12 +32,23 @@
       </form>
       <p class="note">Your entries stay in this browser. Download a record if you want to keep them; they are not saved automatically.</p>
     </section>
+    <div class="results-column">
     <aside class="card" aria-labelledby="impact-title">
       <h2 id="impact-title">Time involved in decision</h2>
       <p class="hint">Implementation date and time minus discovery date and time.</p>
       <div class="result" aria-live="polite"><span>Elapsed time</span><strong id="result">Awaiting both dates</strong></div>
       <p class="note">Elapsed time is calculated using your device’s local time zone. It represents calendar time, including nights and weekends.</p>
     </aside>
+    <section class="card scores" aria-labelledby="scores-title">
+      <h2 id="scores-title">Decision scores</h2>
+      <p class="hint">Scores will be available when their calculation rules are defined.</p>
+      <dl>
+        <div><dt>Complexity score</dt><dd>Not yet available</dd></div>
+        <div><dt>Fragmentation score</dt><dd>Not yet available</dd></div>
+        <div><dt>Decision latency score</dt><dd>Not yet available</dd></div>
+      </dl>
+    </section>
+    </div>
   </div>
 </main>
 <script>
