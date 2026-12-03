@@ -48,12 +48,13 @@
         <div><dt>Fragmentation score</dt><dd id="fragmentation">Awaiting inputs</dd></div>
         <div><dt>Decision latency score</dt><dd id="latency">Awaiting inputs</dd></div>
         <div><dt>Complexity + fragmentation multiplier</dt><dd>1.34×</dd></div>
-        <div><dt>All three multiplier</dt><dd>1.97×</dd></div>
+        <div><dt>Decision latency multiplier</dt><dd>1.25× above 8</dd></div>
+        <div><dt>All three multiplier</dt><dd id="combined-multiplier">1×</dd></div>
         <div><dt>Complexity margin value</dt><dd>8.2 points</dd></div>
         <div><dt>Fragmentation margin value</dt><dd>6.4 points</dd></div>
         <div><dt>Decision latency margin value</dt><dd>5.4 points</dd></div>
       </dl>
-      <p class="note">Combined multipliers and margin values are reference values. Latency uses the unadjusted complexity and fragmentation totals, with 1.97× applied above 8.</p>
+      <p class="note">The 1.34× complexity and fragmentation multiplier and margin values are reference values. Latency uses the unadjusted complexity and fragmentation totals. When all three exceed their thresholds, an additional 1.97× applies to each score.</p>
     </section>
     </div>
   </div>
@@ -79,9 +80,12 @@
     const complexity=fields.every(valid)?Number(values.sources)+Number(values.people)+Number(values.functions):null;
     const fragmentation=['sources','functions'].every(valid)?Number(values.sources)+Number(values.functions):null;
     const latency=complexity!==null&&fragmentation!==null?complexity+fragmentation:null;
-    show('complexity',complexity===null?null:complexity*(complexity>4?1.21:1)*repealed);
-    show('fragmentation',fragmentation===null?null:fragmentation*(fragmentation>4?1.24:1)*repealed);
-    show('latency',latency===null?null:latency*(latency>8?1.97:1)*repealed);
+    const allThree=complexity!==null&&fragmentation!==null&&latency!==null&&complexity>4&&fragmentation>4&&latency>8;
+    const combined=allThree?1.97:1;
+    document.getElementById('combined-multiplier').textContent=combined+'×';
+    show('complexity',complexity===null?null:complexity*(complexity>4?1.21:1)*repealed*combined);
+    show('fragmentation',fragmentation===null?null:fragmentation*(fragmentation>4?1.24:1)*repealed*combined);
+    show('latency',latency===null?null:latency*(latency>8?1.25:1)*repealed*combined);
   }
   form.addEventListener('input',()=>{calculate();calculateScores();});
   form.addEventListener('change',calculateScores);
