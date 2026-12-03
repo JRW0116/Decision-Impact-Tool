@@ -50,11 +50,12 @@
         <div><dt>Complexity + fragmentation multiplier</dt><dd>1.34×</dd></div>
         <div><dt>Decision latency multiplier</dt><dd>1.25× above 8</dd></div>
         <div><dt>All three multiplier</dt><dd id="combined-multiplier">1×</dd></div>
-        <div><dt>Complexity margin value</dt><dd>8.2 points</dd></div>
-        <div><dt>Fragmentation margin value</dt><dd>6.4 points</dd></div>
-        <div><dt>Decision latency margin value</dt><dd>5.4 points</dd></div>
+        <div><dt>Complexity margin contribution</dt><dd id="complexity-margin">Awaiting inputs</dd></div>
+        <div><dt>Fragmentation margin contribution</dt><dd id="fragmentation-margin">Awaiting inputs</dd></div>
+        <div><dt>Decision latency margin contribution</dt><dd id="latency-margin">Awaiting inputs</dd></div>
+        <div><dt>Total margin impact</dt><dd id="total-margin">Awaiting inputs</dd></div>
       </dl>
-      <p class="note">The 1.34× complexity and fragmentation multiplier and margin values are reference values. Latency uses the unadjusted complexity and fragmentation totals. When all three exceed their thresholds, an additional 1.97× applies to each score.</p>
+      <p class="note">The 1.34× complexity and fragmentation multiplier is a reference value. Margin contributions are added when their thresholds are exceeded. Latency uses the unadjusted complexity and fragmentation totals. When all three exceed their thresholds, an additional 1.97× applies to each score.</p>
     </section>
     </div>
   </div>
@@ -80,6 +81,12 @@
     const complexity=fields.every(valid)?Number(values.sources)+Number(values.people)+Number(values.functions):null;
     const fragmentation=['sources','functions'].every(valid)?Number(values.sources)+Number(values.functions):null;
     const latency=complexity!==null&&fragmentation!==null?complexity+fragmentation:null;
+    const margin=(id,value)=>document.getElementById(id).textContent=value===null?'Awaiting inputs':`${value.toFixed(1)} points`;
+    const cm=complexity===null?null:complexity>4?8.2:0;
+    const fm=fragmentation===null?null:fragmentation>4?6.4:0;
+    const lm=latency===null?null:latency>8?5.4:0;
+    margin('complexity-margin',cm); margin('fragmentation-margin',fm); margin('latency-margin',lm);
+    margin('total-margin',cm===null||fm===null||lm===null?null:cm+fm+lm);
     const allThree=complexity!==null&&fragmentation!==null&&latency!==null&&complexity>4&&fragmentation>4&&latency>8;
     const combined=allThree?1.97:1;
     document.getElementById('combined-multiplier').textContent=combined+'×';
