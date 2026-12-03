@@ -42,12 +42,18 @@
     </aside>
     <section class="card scores" aria-labelledby="scores-title">
       <h2 id="scores-title">Decision scores</h2>
-      <p class="hint">Complexity uses data sources, people, and functions. Fragmentation uses data sources and functions. When the decision was repealed, both scores will be multiplied by 10. Base calculations are awaiting their rules.</p>
+      <p class="hint">Enter data sources, people, and functions to calculate the scores. A repealed decision multiplies each score by 10.</p>
       <dl>
-        <div><dt>Complexity score</dt><dd>Not yet available</dd></div>
-        <div><dt>Fragmentation score</dt><dd>Not yet available</dd></div>
-        <div><dt>Decision latency score</dt><dd>Not yet available</dd></div>
+        <div><dt>Complexity score</dt><dd id="complexity">Awaiting inputs</dd></div>
+        <div><dt>Fragmentation score</dt><dd id="fragmentation">Awaiting inputs</dd></div>
+        <div><dt>Decision latency score</dt><dd id="latency">Awaiting inputs</dd></div>
+        <div><dt>Complexity + fragmentation multiplier</dt><dd>1.34×</dd></div>
+        <div><dt>All three multiplier</dt><dd>1.97×</dd></div>
+        <div><dt>Complexity margin value</dt><dd>8.2 points</dd></div>
+        <div><dt>Fragmentation margin value</dt><dd>6.4 points</dd></div>
+        <div><dt>Decision latency margin value</dt><dd>5.4 points</dd></div>
       </dl>
+      <p class="note">Combined multipliers and margin values are reference values. Latency uses the unadjusted complexity and fragmentation totals, with 1.97× applied above 8.</p>
     </section>
     </div>
   </div>
@@ -64,8 +70,22 @@
     result.textContent=[days?`${days} ${days===1?'day':'days'}`:'',hours?`${hours} ${hours===1?'hour':'hours'}`:'',mins?`${mins} ${mins===1?'minute':'minutes'}`:''].filter(Boolean).join(' ')||'0 minutes';
     return minutes;
   }
-  form.addEventListener('input',calculate);
-  form.addEventListener('reset',()=>setTimeout(calculate,0));
+  function calculateScores(){
+    const fields=['sources','people','functions'];
+    const values=Object.fromEntries(fields.map(name=>[name,form.elements[name].value]));
+    const valid=name=>values[name]!=='' && form.elements[name].validity.valid;
+    const repealed=form.elements.repealed.value==='Yes'?10:1;
+    const show=(id,value)=>document.getElementById(id).textContent=value===null?'Awaiting inputs':Number(value.toFixed(2)).toLocaleString();
+    const complexity=fields.every(valid)?Number(values.sources)+Number(values.people)+Number(values.functions):null;
+    const fragmentation=['sources','functions'].every(valid)?Number(values.sources)+Number(values.functions):null;
+    const latency=complexity!==null&&fragmentation!==null?complexity+fragmentation:null;
+    show('complexity',complexity===null?null:complexity*(complexity>4?1.21:1)*repealed);
+    show('fragmentation',fragmentation===null?null:fragmentation*(fragmentation>4?1.24:1)*repealed);
+    show('latency',latency===null?null:latency*(latency>8?1.97:1)*repealed);
+  }
+  form.addEventListener('input',()=>{calculate();calculateScores();});
+  form.addEventListener('change',calculateScores);
+  form.addEventListener('reset',()=>setTimeout(()=>{calculate();calculateScores();},0));
   document.querySelector('#download').addEventListener('click',()=>{
     const minutes=calculate();
     if(error.textContent||!form.reportValidity())return;
