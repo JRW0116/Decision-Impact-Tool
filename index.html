@@ -81,7 +81,7 @@
     const complexity=fields.every(valid)?Number(values.sources)+Number(values.people)+Number(values.functions):null;
     const fragmentation=['sources','functions'].every(valid)?Number(values.sources)+Number(values.functions):null;
     const latency=complexity!==null&&fragmentation!==null?complexity+fragmentation:null;
-    const margin=(id,value)=>document.getElementById(id).textContent=value===null?'Awaiting inputs':`${value.toFixed(1)} points`;
+    const margin=(id,value)=>document.getElementById(id).textContent=value===null?'Awaiting inputs':`${value.toFixed(1)}%`;
     const cm=complexity===null?null:complexity>=6?8.2:0;
     const fm=fragmentation===null?null:fragmentation>4?6.4:0;
     const lm=latency===null?null:latency>8?5.4:0;
