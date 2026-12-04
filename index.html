@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Decision Impact | Quality In Practice</title>
   <style>
-    :root{font-family:system-ui,-apple-system,sans-serif;color:#142d3b;background:#f3f7f8;font-size:16px}*{box-sizing:border-box}body{margin:0}header{background:#12384a;color:white;padding:1.2rem max(1.25rem,calc((100% - 1100px)/2))}header a{color:white;text-decoration:none;font-weight:700;letter-spacing:.02em}main{max-width:1100px;margin:auto;padding:3rem 1.25rem 5rem}.eyebrow{color:#087b79;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;font-weight:800}h1{font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.08;margin:.5rem 0 1rem}p{line-height:1.6}.intro{max-width:680px;color:#506773}.layout{display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem;margin-top:2rem;align-items:start}.card{background:white;border:1px solid #dce7e9;border-radius:14px;padding:1.6rem;box-shadow:0 8px 30px #173b4b0b}h2{font-size:1.25rem;margin:0 0 .5rem}.hint{color:#607580;font-size:.9rem;margin:0 0 1.4rem}.fields{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}label{display:block;font-weight:650;font-size:.92rem}input,select{width:100%;margin-top:.5rem;padding:.75rem;border:1px solid #aebfc5;border-radius:7px;background:white;color:#142d3b;font:inherit;min-height:3rem}input:focus,select:focus,button:focus-visible{outline:3px solid #65c5bd;outline-offset:2px}.wide{grid-column:1/-1}.result{background:#e9f6f4;border:1px solid #c6e9e3;border-radius:10px;padding:1.25rem;margin:1.4rem 0}.result span{display:block;color:#426665;font-size:.9rem}.result strong{display:block;font-size:1.7rem;margin-top:.35rem}.scores{margin-top:1.5rem}.scores dl{margin:0}.scores dl div{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;border-top:1px solid #dce7e9}.scores dt{font-weight:650}.scores dd{margin:0;color:#607580;text-align:right}.error{color:#a42e28;min-height:1.5em}.actions{display:flex;gap:.75rem;flex-wrap:wrap}button{font:inherit;font-weight:700;padding:.75rem 1rem;border:0;border-radius:7px;cursor:pointer;background:#087b79;color:white}button.secondary{background:#e9eff1;color:#173d4b}.note{font-size:.9rem;color:#607580;margin-bottom:0}@media(max-width:700px){main{padding-top:2rem}.layout,.fields{grid-template-columns:1fr}.wide{grid-column:auto}}
+    :root{font-family:system-ui,-apple-system,sans-serif;color:#142d3b;background:#f3f7f8;font-size:16px}*{box-sizing:border-box}body{margin:0}header{background:#12384a;color:white;padding:1.2rem max(1.25rem,calc((100% - 1100px)/2))}header a{color:white;text-decoration:none;font-weight:700;letter-spacing:.02em}main{max-width:1100px;margin:auto;padding:3rem 1.25rem 5rem}.eyebrow{color:#087b79;text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;font-weight:800}h1{font-size:clamp(2.2rem,5vw,3.5rem);line-height:1.08;margin:.5rem 0 1rem}p{line-height:1.6}.intro{max-width:680px;color:#506773}.layout{display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem;margin-top:2rem;align-items:start}.card{background:white;border:1px solid #dce7e9;border-radius:14px;padding:1.6rem;box-shadow:0 8px 30px #173b4b0b}h2{font-size:1.25rem;margin:0 0 .5rem}.hint{color:#607580;font-size:.9rem;margin:0 0 1.4rem}.fields{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}label{display:block;font-weight:650;font-size:.92rem}input,select{width:100%;margin-top:.5rem;padding:.75rem;border:1px solid #aebfc5;border-radius:7px;background:white;color:#142d3b;font:inherit;min-height:3rem}input:focus,select:focus,button:focus-visible{outline:3px solid #65c5bd;outline-offset:2px}.wide{grid-column:1/-1}.result{background:#e9f6f4;border:1px solid #c6e9e3;border-radius:10px;padding:1.25rem;margin:1.4rem 0}.result span{display:block;color:#426665;font-size:.9rem}.result strong{display:block;font-size:1.7rem;margin-top:.35rem}.scores{margin-top:1.5rem}.scores dl{margin:0}.scores dl div[hidden]{display:none}.scores dl div{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0;border-top:1px solid #dce7e9}.scores dt{font-weight:650}.scores dd{margin:0;color:#607580;text-align:right}.error{color:#a42e28;min-height:1.5em}.actions{display:flex;gap:.75rem;flex-wrap:wrap}button{font:inherit;font-weight:700;padding:.75rem 1rem;border:0;border-radius:7px;cursor:pointer;background:#087b79;color:white}button.secondary{background:#e9eff1;color:#173d4b}.note{font-size:.9rem;color:#607580;margin-bottom:0}@media(max-width:700px){main{padding-top:2rem}.layout,.fields{grid-template-columns:1fr}.wide{grid-column:auto}}
   </style>
 </head>
 <body>
@@ -47,15 +47,16 @@
         <div><dt>Complexity score</dt><dd id="complexity">Awaiting inputs</dd></div>
         <div><dt>Fragmentation score</dt><dd id="fragmentation">Awaiting inputs</dd></div>
         <div><dt>Decision latency score</dt><dd id="latency">Awaiting inputs</dd></div>
-        <div><dt>Complexity + fragmentation multiplier</dt><dd>1.34×</dd></div>
-        <div><dt>Decision latency multiplier</dt><dd>1.25× above 8</dd></div>
-        <div><dt>All three multiplier</dt><dd id="combined-multiplier">1×</dd></div>
+        <div id="complexity-fragmentation-row" hidden><dt>Complexity + fragmentation multiplier</dt><dd>1.34×</dd></div>
+        <div id="latency-multiplier-row" hidden><dt>Decision latency multiplier</dt><dd>1.25×</dd></div>
+        <div id="combined-row" hidden><dt>All three multiplier</dt><dd>1.97×</dd></div>
+        <div id="repealed-row" hidden><dt>Repealed decision multiplier</dt><dd>10×</dd></div>
         <div><dt>Complexity margin contribution</dt><dd id="complexity-margin">Awaiting inputs</dd></div>
         <div><dt>Fragmentation margin contribution</dt><dd id="fragmentation-margin">Awaiting inputs</dd></div>
         <div><dt>Decision latency margin contribution</dt><dd id="latency-margin">Awaiting inputs</dd></div>
         <div><dt>Total margin impact</dt><dd id="total-margin">Awaiting inputs</dd></div>
       </dl>
-      <p class="note">The 1.34× complexity and fragmentation multiplier is a reference value. Margin contributions are added when their thresholds are exceeded. Latency uses the unadjusted complexity and fragmentation totals. When all three exceed their thresholds, an additional 10× applies to each score.</p>
+      <p class="note">The 1.34× complexity and fragmentation multiplier is a reference value. Margin contributions are added when their thresholds are exceeded. Latency uses the unadjusted complexity and fragmentation totals. When all three exceed their thresholds, an additional 1.97× applies to each score.</p>
     </section>
     </div>
   </div>
@@ -88,8 +89,10 @@
     margin('complexity-margin',cm); margin('fragmentation-margin',fm); margin('latency-margin',lm);
     margin('total-margin',cm===null||fm===null||lm===null?null:cm+fm+lm);
     const allThree=complexity!==null&&fragmentation!==null&&latency!==null&&complexity>=6&&fragmentation>4&&latency>8;
-    const combined=allThree?10:1;
-    document.getElementById('combined-multiplier').textContent=combined+'×';
+    const combined=allThree?1.97:1;
+    document.getElementById('combined-row').hidden=!allThree;
+    document.getElementById('repealed-row').hidden=repealed!==10;
+    document.getElementById('latency-multiplier-row').hidden=latency===null||latency<=8;
     show('complexity',complexity===null?null:complexity*(complexity>=6?1.21:1)*repealed*combined);
     show('fragmentation',fragmentation===null?null:fragmentation*(fragmentation>4?1.24:1)*repealed*combined);
     show('latency',latency===null?null:latency*(latency>8?1.25:1)*repealed*combined);
