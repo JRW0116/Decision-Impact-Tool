@@ -47,9 +47,7 @@
         <div><dt>Complexity score</dt><dd id="complexity">Awaiting inputs</dd></div>
         <div><dt>Fragmentation score</dt><dd id="fragmentation">Awaiting inputs</dd></div>
         <div><dt>Decision latency score</dt><dd id="latency">Awaiting inputs</dd></div>
-        <div id="complexity-multiplier-row" hidden><dt>Complexity multiplier</dt><dd>1.21×</dd></div>
         <div id="fragmentation-multiplier-row" hidden><dt>Fragmentation multiplier</dt><dd>1.24×</dd></div>
-        <div id="latency-multiplier-row" hidden><dt>Decision latency multiplier</dt><dd>1.25×</dd></div>
         <div id="combined-row" hidden><dt>All three multiplier</dt><dd>1.97×</dd></div>
         <div id="repealed-row" hidden><dt>Repealed decision multiplier</dt><dd>10×</dd></div>
         <div><dt>Complexity margin contribution</dt><dd id="complexity-margin">Awaiting inputs</dd></div>
@@ -91,11 +89,9 @@
     margin('total-margin',cm===null||fm===null||lm===null?null:cm+fm+lm);
     const allThree=complexity!==null&&fragmentation!==null&&latency!==null&&complexity>=6&&fragmentation>4&&latency>8;
     const combined=allThree?1.97:1;
-    document.getElementById('complexity-multiplier-row').hidden=complexity===null||complexity<6;
     document.getElementById('fragmentation-multiplier-row').hidden=fragmentation===null||fragmentation<=4;
     document.getElementById('combined-row').hidden=!allThree;
     document.getElementById('repealed-row').hidden=repealed!==10;
-    document.getElementById('latency-multiplier-row').hidden=latency===null||latency<=8;
     show('complexity',complexity===null?null:complexity*(complexity>=6?1.21:1)*repealed*combined);
     show('fragmentation',fragmentation===null?null:fragmentation*(fragmentation>4?1.24:1)*repealed*combined);
     show('latency',latency===null?null:latency*(latency>8?1.25:1)*repealed*combined);
