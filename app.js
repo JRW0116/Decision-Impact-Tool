@@ -1,4 +1,4 @@
-import {login, logout, getUser, handleAuthCallback, acceptInvite} from '@netlify/identity';
+import {login, logout, getUser, handleAuthCallback, acceptInvite, updateUser} from '@netlify/identity';
 const $ = (id) => document.getElementById(id);
 const form = $('decision-form');
 let inviteToken;
@@ -40,6 +40,15 @@ $('invite-form').addEventListener('submit', async (event) => {
   try { await acceptInvite(inviteToken, $('invite-password').value); inviteToken = undefined; $('invite-password').value = ''; await showApp(); }
   catch { message('Could not accept this invitation. It may have expired.'); }
 });
+$('recovery-form').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  try {
+    await updateUser({password: $('recovery-password').value});
+    $('recovery-password').value = '';
+    $('recovery-form').hidden = true;
+    await showApp();
+  } catch { message('Could not update the password. Request a new reset link and try again.'); }
+});
 $('logout').addEventListener('click', async () => { await logout(); form.reset(); $('records').replaceChildren(); await showApp(); });
 $('save').addEventListener('click', async () => {
   if (!form.reportValidity() || $('error').textContent) return;
@@ -53,5 +62,8 @@ try {
   if (callback?.type === 'invite' && callback.token) {
     inviteToken = callback.token; $('login-form').hidden = true; $('invite-form').hidden = false;
     $('auth-title').textContent = 'Accept invitation'; message('Choose a password to finish setting up your account.');
+  } else if (callback?.type === 'recovery') {
+    $('login-form').hidden = true; $('recovery-form').hidden = false;
+    $('auth-title').textContent = 'Set a new password'; message('Choose a new password to complete your reset.');
   } else await showApp();
 } catch { message('The sign-in link could not be processed. Please try again.'); }
