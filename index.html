@@ -31,6 +31,7 @@ button{background:#9bf0a7;color:#0b180d}button.secondary{background:#344b38;colo
     <h2 id="auth-title">Sign in</h2>
     <p id="auth-message" class="hint" role="status">Only invited users can sign in.</p>
     <form id="login-form"><label>Email<input id="auth-email" type="email" autocomplete="username" required></label><label>Password<input id="auth-password" type="password" autocomplete="current-password" required></label><p><button type="submit">Sign in</button></p></form>
+    <form id="recovery-form" hidden><label>New password<input id="recovery-password" type="password" minlength="8" autocomplete="new-password" required></label><p><button type="submit">Set password</button></p></form>
     <form id="invite-form" hidden><label>Create a password<input id="invite-password" type="password" minlength="8" autocomplete="new-password" required></label><p><button type="submit">Accept invitation</button></p></form>
   </section>
   <div id="app" hidden>
